@@ -1,0 +1,45 @@
+
+--- UNIDAD I | ÁRBOL B+ ---
+Raíz: [30, 60]
+Hojas: [10, 20] -> [30, 40, 50] -> [60, 70, 80]
+Nodo interno [30, 60] -> hijo 2
+Hoja [30, 40, 50]; nodos visitados: 2
+Buscar código 50: ENCONTRADO
+Después de insertar 45, raíz: [30, 45, 60]
+Hojas: [10, 20] -> [30, 40] -> [45, 50] -> [60, 70, 80]
+Rango [40,70]: [40, 45, 50, 60, 70]
+Verificación: búsqueda, división y rango correctos; 1000 inserciones comprobadas.
+
+--- UNIDAD II | DIJKSTRA ---
+Distancias a A B C D E (km)
+Inicial: 0  ∞  ∞  ∞  ∞
+Procesado A: 0  4  2  ∞  ∞
+Procesado C: 0  3  2  10  12
+Procesado B: 0  3  2  8  12
+Procesado D: 0  3  2  8  10
+Procesado E: 0  3  2  8  10
+Camino óptimo: A -> C -> B -> D -> E = 10 km
+
+--- UNIDAD III | MOCHILA 0/1 ---
+Capacidad: 10 kg | columnas: 0..10
+∅: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+A: [0, 0, 0, 0, 0, 0, 30, 30, 30, 30, 30]
+B: [0, 0, 0, 14, 14, 14, 30, 30, 30, 44, 44]
+C: [0, 0, 0, 14, 16, 16, 30, 30, 30, 44, 46]
+D: [0, 0, 9, 14, 16, 23, 30, 30, 39, 44, 46]
+Seleccionados: A, C; peso: 10 kg; beneficio: S/ 46
+Voraz por beneficio/peso: A y B, S/ 44
+
+--- UNIDAD IV | RAMIFICACIÓN Y PODA ---
+Incumbente inicial: A -> B -> C -> D -> A = 95 km
+A | LI=75 < 95 | EXPLORAR
+A -> B | LI=80 < 95 | EXPLORAR
+A -> B -> D | LI=80 < 95 | EXPLORAR
+Completa A -> B -> D -> C -> A = 80
+  Nuevo incumbente: 80
+A -> B -> C | LI=95 >= 80 | PODAR
+A -> C | LI=80 >= 80 | PODAR
+A -> D | LI=90 >= 80 | PODAR
+Ruta óptima: A -> B -> D -> C -> A = 80 km
+Nodos: 7; podas: 3; rutas completadas: 1
+Fuerza bruta (6 permutaciones): 80 km
